@@ -1,0 +1,52 @@
+name: AISecurityAssistant
+options:
+  bundleIdPrefix: edu.campus
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    PRODUCT_NAME: "$(TARGET_NAME)"
+    CURRENT_PROJECT_VERSION: 5
+    MARKETING_VERSION: "0.5"
+targets:
+  Assistant:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      - path: site
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: edu.campus.infoassistant
+        INFOPLIST_FILE: Config/App.plist
+        CODE_SIGN_ENTITLEMENTS: Config/App.entitlements
+    dependencies:
+      - target: Filter
+        embed: true
+      - target: Share
+        embed: true
+  Share:
+    type: app-extension
+    platform: iOS
+    sources: [Share, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: edu.campus.infoassistant.share
+        INFOPLIST_FILE: Config/Share.plist
+        CODE_SIGN_ENTITLEMENTS: Config/Share.entitlements
+        SKIP_INSTALL: YES
+
+
+  Filter:
+    type: app-extension
+    platform: iOS
+    sources: [Filter]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: edu.campus.infoassistant.filter
+        INFOPLIST_FILE: Config/Filter.plist
+        SKIP_INSTALL: YES
